@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional
@@ -20,15 +19,21 @@ public class PacienteService {
         return pacienteRepository.findAll();
     }
 
-    public Optional<Paciente> getPatientById(Integer id){
-        return pacienteRepository.findById(id);
-    }
-
-    public Paciente getPatienteById2(int id){
+    public Paciente getPatientById(int id){
         return pacienteRepository.findById(id).get();
     }
 
-    public void delete(int id){
+    public Paciente savePatient(Paciente paciente){
+        return pacienteRepository.save(paciente);
+    }
+
+    public Paciente updatePatient(Paciente paciente){
+        pacienteRepository.updatePatient(paciente.getId_paciente(), paciente.getRut(), paciente.getNombres(), paciente.getApellidos(), paciente.getFechaNacimiento().toString(), paciente.getCorreo());
+        return paciente;
+    }
+
+    public String deletePatient(int id){
         pacienteRepository.deleteById(id);
+        return "Paciente eliminado";
     }
 }
